@@ -1,0 +1,512 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@layer base {
+  :root {
+    --ease-gate: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Animasi dari samping tidak boleh memicu scroll horizontal. */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Animasi dari samping tidak boleh memicu scroll horizontal. */
+  main {
+    overflow-x: clip;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  a[href],
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme(colors.emerald.DEFAULT);
+    outline-offset: 3px;
+  }
+
+  .on-emerald :focus-visible {
+    outline-color: theme(colors.surface);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section-title {
+    @apply max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl;
+  }
+
+  .btn {
+    @apply relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-md border px-5 py-3 text-[0.9375rem] font-semibold leading-tight;
+    transition:
+      color 250ms,
+      border-color 250ms,
+      scale 150ms;
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: var(--btn-hover);
+    transition:
+      transform 400ms var(--ease-gate),
+      clip-path 450ms var(--ease-gate);
+  }
+
+  .btn:active:not(:disabled) {
+    scale: 0.97;
+  }
+
+  /* Utama: terisi dari bawah dengan tepi melengkung. */
+  .btn-primary {
+    --btn-hover: theme(colors.gold);
+    @apply border-emerald bg-emerald text-white disabled:border-line disabled:bg-line disabled:text-muted;
+  }
+
+  .btn-primary::before {
+    inset: -40% -10%;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    transform: translateY(101%);
+  }
+
+  /* Sekunder: menyapu miring dari kiri. */
+  .btn-outline {
+    --btn-hover: theme(colors.emerald.DEFAULT);
+    @apply border-emerald-line bg-surface text-emerald;
+  }
+
+  .btn-outline::before {
+    clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%);
+  }
+
+  /* Di atas hijau: membuka dari tengah. */
+  .btn-light {
+    --btn-hover: theme(colors.gold);
+    @apply border-white bg-white text-emerald;
+  }
+
+  .btn-light::before {
+    clip-path: inset(0 50%);
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold text-emerald;
+  }
+
+  .text-link span {
+    background: linear-gradient(theme(colors.gold), theme(colors.gold)) 0 100% /
+      100% 2px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 350ms var(--ease-gate);
+  }
+
+  .text-link svg,
+  .spin-icon svg,
+  .service-title {
+    transition:
+      translate 350ms var(--ease-gate),
+      rotate 350ms var(--ease-gate),
+      color 250ms;
+  }
+
+  .service-title {
+    display: inline-block;
+  }
+
+  .tab {
+    position: relative;
+    transition: color 200ms;
+  }
+
+  .tab::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: theme(colors.emerald.DEFAULT);
+    transform: scaleX(0);
+    transition: transform 300ms var(--ease-gate);
+  }
+
+  .tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .package {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 300ms;
+  }
+
+  /* Pinggiran Pucok Reubong yang terbentang saat paket disorot. */
+  .package::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8 8 1l8 7Z' fill='%23C89B3C'/%3E%3C/svg%3E")
+      repeat-x;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 500ms var(--ease-gate);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      @apply border-gold text-ink;
+    }
+
+    .btn-primary:hover:not(:disabled)::before {
+      transform: none;
+    }
+
+    .btn-outline:hover {
+      @apply border-emerald text-white;
+    }
+
+    .btn-outline:hover::before {
+      clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+    }
+
+    .btn-light:hover {
+      @apply border-gold text-ink;
+    }
+
+    .btn-light:hover::before {
+      clip-path: inset(0);
+    }
+
+    .text-link:hover span {
+      background-size: 0 2px;
+    }
+
+    .text-link:hover svg {
+      translate: 6px 0;
+    }
+
+    .spin-icon:hover svg {
+      rotate: 90deg;
+    }
+
+    .service:hover .service-title {
+      color: theme(colors.emerald.DEFAULT);
+      translate: 10px 0;
+    }
+
+    .package:hover {
+      background-color: theme(colors.ivory);
+    }
+
+    .package:hover::after {
+      clip-path: inset(0);
+    }
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.75rem 0.375rem;
+    height: 2px;
+    background: theme(colors.gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms var(--ease-gate);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: theme(colors.emerald.DEFAULT);
+    transform-origin: left;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .field {
+    @apply mt-1.5 block min-h-12 w-full rounded-md border border-muted/60 bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted hover:border-emerald;
+  }
+}
+
+/* Modal dan drawer: animasi buka dan tutup. */
+dialog,
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 260ms,
+    translate 320ms var(--ease-gate),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+
+.modal {
+  translate: 0 20px;
+}
+
+.drawer {
+  translate: 100% 0;
+}
+
+dialog[open],
+dialog[open]::backdrop {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  .modal[open] {
+    translate: 0 20px;
+  }
+
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    transition-duration: 0s !important;
+  }
+
+  .text-link:hover svg,
+  .spin-icon:hover svg,
+  .service:hover .service-title {
+    translate: none;
+    rotate: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 350ms var(--ease-gate),
+      opacity 350ms,
+      content-visibility 350ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  /* Pembuka hero. */
+  .hero-copy > * {
+    animation: rise 700ms var(--ease-gate) backwards;
+  }
+
+  .gate path {
+    stroke-dasharray: 1;
+    animation: draw 1500ms ease-in-out backwards;
+    animation-delay: calc(200ms + var(--i) * 220ms);
+  }
+
+  .petal {
+    animation: bloom 600ms var(--ease-gate) backwards;
+    animation-delay: calc(1100ms + var(--i) * 70ms);
+  }
+
+  /* fill "backwards" saja, agar transform hover bebas setelah animasi selesai. */
+  [data-motion] [data-reveal]:not([data-reveal="group"]):not([data-visible]),
+  [data-motion] [data-reveal="group"]:not([data-visible]) > * {
+    opacity: 0;
+  }
+
+  [data-reveal][data-visible]:not([data-reveal="group"]),
+  [data-reveal="group"][data-visible] > * {
+    animation: rise 700ms var(--ease-gate) backwards;
+  }
+
+  /* Judul tersingkap, isi datang dari sisi letaknya. */
+  [data-reveal="wipe"][data-visible]:not([data-reveal="group"]) {
+    animation-name: wipe;
+    animation-duration: 900ms;
+  }
+
+  [data-reveal="left"][data-visible]:not([data-reveal="group"]) {
+    --from: -40px;
+    animation-name: slide;
+  }
+
+  [data-reveal="right"][data-visible]:not([data-reveal="group"]) {
+    --from: 40px;
+    animation-name: slide;
+  }
+
+  .step-list[data-visible] > .step::before {
+    animation: extend 800ms var(--ease-gate) backwards;
+  }
+
+  .hero-copy > :nth-child(2),
+  [data-reveal="group"] > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .hero-copy > :nth-child(3),
+  [data-reveal="group"] > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .hero-copy > :nth-child(4),
+  [data-reveal="group"] > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .hero-copy > :nth-child(5),
+  [data-reveal="group"] > :nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  .step-list > .step:nth-child(n)::before {
+    animation-delay: inherit;
+  }
+
+  /* Gerak yang mengikuti posisi scroll; browser lama cukup melewatinya. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 4.5rem 0 auto;
+      z-index: 41;
+      height: 3px;
+      background: theme(colors.gold);
+      transform-origin: left;
+      animation: extend linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .gate {
+      transform-origin: 50% 100%;
+      animation: enter linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 700px;
+    }
+
+    .pattern-drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-60deg);
+  }
+}
+
+@keyframes extend {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Gerbang membesar bertahap, seolah pengunjung berjalan masuk. */
+@keyframes enter {
+  to {
+    transform: scale(calc(1.45 - var(--i) * 0.12));
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-48px);
+  }
+  to {
+    transform: translateY(48px);
+  }
+}
